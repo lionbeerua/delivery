@@ -1164,6 +1164,7 @@ class Component extends DCLogic {
       const known = {};
       PRODUCTS0.forEach((p) => { known[p.id] = true; });
       const MN = s.menu;
+      if (MN && MN.prods && MN.prods.length > 50) { const live = {}; MN.prods.forEach((x) => { live[x.i] = 1; }); PRODUCTS = PRODUCTS.filter((p) => live[p.id]); }
       if (MN && MN.prods) {
         const SUBK = { '9': ['Кальмар', 'squid'], '10': ['Риба', 'fish'], '11': ["М'ясо", 'meat'], '12': ['Горіхи', 'nuts'] };
         const LBX = (C.site && C.site.labels) || {};
